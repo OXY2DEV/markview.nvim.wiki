@@ -17,7 +17,8 @@
             "tags": {
                 "blink.cmp": [ "markview.nvim-integrations.blink-cmp" ],
                 "gx$": [ "markview.nvim-integrations.gx" ],
-                "wrap$": [ "markview.nvim-integrations.wrap" ],
+                "^📦 wrap$": [ "markview.nvim-integrations.wrap" ],
+                "nowrap$": [ "markview.nvim-integrations.nowrap" ],
                 "colorschemes$": [ "markview.nvim-integrations.transparent_colorschemes" ],
                 "blending$": [ "markview.nvim-integrations.color_blending" ],
                 "nvim-cmp": [ "markview.nvim-integrations.nvim-cmp" ]
@@ -69,6 +70,23 @@ Modified `gx` mapping that can,
 Applies text wrapping effects to certain preview elements.
 
 Sometimes the wrapping can look off(and/or be miscalculated). You can set `vim.g.markview_textoff` to tell the plugin how many columns are taken by the UI elements(that affect text wrapping).
+
+## 📦 nowrap
+
+If you don't like having wrap support, you can disable it by setting these in your config.
+
+```lua
+require("markview").setup({
+    markdown = {
+        block_quotes = { wrap = false },
+        headings = { org_indent_wrap = false },
+        list_items = { wrap = false },
+    }
+})
+```
+
+>[!NOTE]
+> This will prevent `markview.nvim` from disabling `breakindent`.
 
 ## 📦 Transparent colorschemes
 
