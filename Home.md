@@ -64,7 +64,7 @@ flowchart LR
     - [🧩 HTML](https://github.com/OXY2DEV/markview.nvim/wiki/HTML)
     - [🧩 LaTeX](https://github.com/OXY2DEV/markview.nvim/wiki/LaTeX)
     - [🧩 Markdown](https://github.com/OXY2DEV/markview.nvim/wiki/Markdown)
-    - [🧩 Markdown inline](https://github.com/OXY2DEV/markview.nvim/wiki/Markview-inline)
+    - [🧩 Markdown inline](https://github.com/OXY2DEV/markview.nvim/wiki/Markdown-inline)
     - [🧩 Preview](https://github.com/OXY2DEV/markview.nvim/wiki/Preview)
     - [💻 Renderers](https://github.com/OXY2DEV/markview.nvim/wiki/Renderers)
     - [🧩 Typst](https://github.com/OXY2DEV/markview.nvim/wiki/Typst)
