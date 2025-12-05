@@ -355,7 +355,8 @@ math_blocks = {
 
 ## math_spans
 
-```lua from: ../lua/markview/types/renderers/typst.lua class: markview.config.typst.math_spans
+```lua from: ../lua/markview/types/renderers/typst.lua alias: markview.config.typst.math_spans
+-- Configuration for inline maths.
 ---@alias markview.config.typst.math_spans markview.config.__inline
 ```
 
@@ -449,7 +450,8 @@ You can also add line specific styles for different languages. Such as this one 
 
 ## raw_spans
 
-```lua from: ../lua/markview/types/renderers/typst.lua class: markview.config.typst.raw_spans
+```lua from: ../lua/markview/types/renderers/typst.lua alias: markview.config.typst.raw_spans
+-- Configuration for raw spans.
 ---@alias markview.config.typst.raw_spans markview.config.__inline
 ```
 
@@ -493,7 +495,7 @@ reference_links = {
 
 Each link type has the following options.
 
-```lua from: ../lua/markview/types/renderers/typst.lua class: markview.config.typst.reference_links.opts
+```lua from: ../lua/markview/types/renderers/typst.lua alias: markview.config.typst.reference_links.opts
 --- Configuration for a specific reference link type.
 ---@alias markview.config.typst.reference_links.opts markview.config.__inline
 ```
@@ -797,7 +799,7 @@ url_links = {
 
 Each url links type has the following options.
 
-```lua from: ../lua/markview/types/renderers/typst.lua class: markview.config.typst.url_links.opts
+```lua from: ../lua/markview/types/renderers/typst.lua alias: markview.config.typst.url_links.opts
 --- Configuration for a specific URL type.
 ---@alias markview.config.typst.url_links.opts markview.config.__inline
 ```

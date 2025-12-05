@@ -300,7 +300,7 @@ Each block quote type(callout) has the following options.
 
 ## code_blocks
 
-```lua from: ../lua/markview/types/renderers/markdown.lua class: markview.config.markdown.code_blocks
+```lua from: ../lua/markview/types/renderers/markdown.lua alias: markview.config.markdown.code_blocks
 --- Configuration for code blocks.
 ---@alias markview.config.markdown.code_blocks
 ---| markview.config.markdown.code_blocks.simple
@@ -533,7 +533,7 @@ headings = {
 
 `heading_<n>` options are for ATX headings. They each have the following options.
 
-```lua from: ../lua/markview/types/renderers/markdown.lua class: markview.config.markdown.headings.atx
+```lua from: ../lua/markview/types/renderers/markdown.lua alias: markview.config.markdown.headings.atx
 ---@alias markview.config.markdown.headings.atx
 ---| markview.config.markdown.headings.atx.simple
 ---| markview.config.markdown.headings.atx.label
@@ -606,7 +606,7 @@ Like `simple` but adds an icon & sign.
 
 `setext_<n>` options are for Setext headings. They each have the following options.
 
-```lua from: ../lua/markview/types/renderers/markdown.lua class: markview.config.markdown.headings.setext
+```lua from: ../lua/markview/types/renderers/markdown.lua alias: markview.config.markdown.headings.setext
 ---@alias markview.config.markdown.headings.setext
 ---| markview.config.markdown.headings.setext.simple
 ---| markview.config.markdown.headings.setext.decorated
@@ -1132,6 +1132,7 @@ Each link type has the following options.
 ---@class markview.config.__inline
 ---
 ---@field enable? boolean Only valid if it's a top level option, Used for disabling previews.
+---@field virtual? boolean In `inline_codes`, when `true` masks the text with a virtual text(useful if the line has a background).
 ---
 ---@field corner_left? string Left corner.
 ---@field corner_left_hl? string Highlight group for the left corner.

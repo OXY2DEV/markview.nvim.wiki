@@ -613,6 +613,7 @@ symbols = {
 ## texts
 
 ```lua from: ../lua/markview/types/renderers/latex.lua class: markview.config.latex.texts
+--[[ Configuration table for `\text{}`. ]]
 ---@class markview.config.latex.texts
 ---
 ---@field enable boolean Enable rendering of text blocks.

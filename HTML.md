@@ -49,6 +49,7 @@ Enable rendering of HTML elements.
 ## container_elements
 
 ```lua from: ../lua/markview/types/renderers/html.lua class: markview.config.html.container_elements
+--[[ HTML `<container></container>` element config. ]]
 ---@class markview.config.html.container_elements
 ---
 ---@field enable boolean Enable rendering of container elements?
@@ -292,6 +293,7 @@ headings = {
 ## void_elements
 
 ```lua from: ../lua/markview/types/renderers/html.lua class: markview.config.html.container_elements
+--[[ HTML `<container></container>` element config. ]]
 ---@class markview.config.html.container_elements
 ---
 ---@field enable boolean Enable rendering of container elements?

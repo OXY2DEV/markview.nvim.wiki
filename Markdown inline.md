@@ -38,7 +38,7 @@
 # 🧩 Markdown inline
 <!--markdoc_ignore_end-->
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline
 --- Configuration for inline markdown.
 ---@class markview.config.markdown_inline
 ---
@@ -66,7 +66,7 @@ Enables preview of inline elements in markdown.
 
 ## block_references
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.block_refs
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.block_refs
 --- Configuration for block reference links.
 ---@class markview.config.markdown_inline.block_refs
 ---
@@ -93,7 +93,7 @@ block_references = {
 
 ## checkboxes
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.checkboxes
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.checkboxes
 --- Configuration for checkboxes.
 ---@class markview.config.markdown_inline.checkboxes
 ---
@@ -140,7 +140,7 @@ checkboxes = {
 
 Each checkbox has the following options.
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.checkboxes.opts
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.checkboxes.opts
 ---@class markview.config.markdown_inline.checkboxes.opts
 ---
 ---@field text string Text used to replace `[]` part.
@@ -152,7 +152,7 @@ Each checkbox has the following options.
 
 Each checkbox has the following options.
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.inline_codes
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.inline_codes
 --- Configuration for inline codes.
 ---@alias markview.config.markdown_inline.inline_codes markview.config.__inline
 ```
@@ -169,9 +169,15 @@ inline_codes = {
 },
 ```
 
+>[!TIP]
+> You can set `inline_codes.virtual = true` to add a mask to the text.
+> This allows using them on lines that have a line highlight(e.g. `headings`).
+>
+> This will be enabled if the line is in a heading regardless of what you set.
+
 ## emails
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.emails
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.emails
 --- Configuration for emails.
 ---@class markview.config.markdown_inline.emails
 ---
@@ -224,13 +230,14 @@ emails = {
 
 Each emails have these options.
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.emails.opts
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.emails.opts
+--[[ Options for a specific email type. ]]
 ---@alias markview.config.markdown_inline.emails.opts markview.config.__inline
 ```
 
 ## embed_files
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.embed_files
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.embed_files
 --- Configuration for obsidian's embed files.
 ---@class markview.config.markdown_inline.embed_files
 ---
@@ -255,13 +262,14 @@ embed_files = {
 
 Each embed file types have these options.
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.embed_files.opts
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.embed_files.opts
+--[[ Options for a specific embed file type. ]]
 ---@alias markview.config.markdown_inline.embed_files.opts markview.config.__inline
 ```
 
 ## emoji_shorthands
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.emojis
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.emojis
 --- Configuration for Github-styled emoji shorthands.
 ---@class markview.config.markdown_inline.emojis
 ---
@@ -279,7 +287,7 @@ emoji_shorthands = {
 
 ## entities
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.entities
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.entities
 --- Configuration for HTML entities.
 ---@class markview.config.markdown_inline.entities
 ---
@@ -298,7 +306,7 @@ entities = {
 
 ## escapes
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.escapes
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.escapes
 --- Configuration for escaped characters.
 ---@class markview.config.markdown_inline.escapes
 ---
@@ -315,7 +323,7 @@ escapes = {
 
 ## footnotes
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.footnotes
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.footnotes
 --- Configuration for footnotes.
 ---@class markview.config.markdown_inline.footnotes
 ---
@@ -347,13 +355,14 @@ footnotes = {
 
 Each footnote type has the following options.
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.footnotes.opts
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.footnotes.opts
+--[[ Options for a specific footnote type. ]]
 ---@alias markview.config.markdown_inline.footnotes.opts markview.config.__inline
 ```
 
 ## highlights
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.highlights
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.highlights
 --- Configuration for Obsidian-style highlighted texts.
 ---@class markview.config.markdown_inline.highlights
 ---
@@ -380,13 +389,14 @@ highlights = {
 
 Each highlights type has the following options.
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.highlights.opts
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.highlights.opts
+--[[ Options for a specific footnote type. ]]
 ---@alias markview.config.markdown_inline.highlights.opts markview.config.__inline
 ```
 
 ## hyperlinks
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.hyperlinks
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.hyperlinks
 --- Configuration for hyperlinks.
 ---@class markview.config.markdown_inline.hyperlinks
 ---
@@ -580,13 +590,14 @@ hyperlinks = {
 
 Each hyperlinks type has the following options.
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.hyperlinks.opts
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.hyperlinks.opts
+--[[ Options for a specific hyperlink type. ]]
 ---@alias markview.config.markdown_inline.hyperlinks.opts markview.config.__inline
 ```
 
 ## images
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.images
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.images
 --- Configuration for image links.
 ---@class markview.config.markdown_inline.images
 ---
@@ -617,13 +628,14 @@ images = {
 
 Each highlights type has the following options.
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.images.opts
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.images.opts
+--[[ Options for a specific image link type. ]]
 ---@alias markview.config.markdown_inline.images.opts markview.config.__inline
 ```
 
 ## internal_links
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.internal_links
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.internal_links
 --- Configuration for obsidian's internal links.
 ---@class markview.config.markdown_inline.internal_links
 ---
@@ -648,13 +660,14 @@ internal_links = {
 
 Each internal link type has the following options.
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.internal_links.opts
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.internal_links.opts
+--[[ Options for a specific internal link type. ]]
 ---@alias markview.config.markdown_inline.internal_links.opts markview.config.__inline
 ```
 
 ## uri_autolinks
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.uri_autolinks
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.uri_autolinks
 --- Configuration for URI autolinks.
 ---@class markview.config.markdown_inline.uri_autolinks
 ---
@@ -848,7 +861,8 @@ uri_autolinks = {
 
 Each uri autolinks type has the following options.
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.uri_autolinks.opts
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.uri_autolinks.opts
+--[[ Options for a specific URI autolink type. ]]
 ---@alias markview.config.markdown_inline.uri_autolinks.opts markview.config.__inline
 ```
 
