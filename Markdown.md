@@ -379,7 +379,7 @@ Each style is explained below.
 Creates a block around the code block.
 
 >[!IMPORTANT]
-> This is disabled if `wrap` is enabled.
+> This is disabled if `wrap` is enabled. Or if you used `tab` inside the code block.
 
 ### code_blocks: simple
 
