@@ -14,6 +14,20 @@
                 "marker_minus": "◆",
                 "marker_plus": "◇"
             },
+            "link_url_modifiers": [
+                [ "Experimental#fancy_comments$", "`markview.nvim-experimental.fancy_comments`" ],
+                [ "Experimental#file_open_command$", "`markview.nvim-experimental.file_open_command`" ],
+                [ "Experimental#prefer_nvim$", "`markview.nvim-experimental.prefer_nvim`" ],
+                [ "modes$", "`markview.nvim-preview.modes`" ],
+                [ "draw_range$", "`markview.nvim-preview.draw_range`" ],
+                [ "edit_range$", "`markview.nvim-preview.edit_range`" ],
+                [ "filetypes$", "`markview.nvim-preview.filetypes`" ],
+                [ "hybrid_modes$", "`markview.nvim-preview.hybrid_modes`" ],
+                [ "ignore_buftypes$", "`markview.nvim-preview.ignore_buftypes`" ],
+                [ "ignore_buftypes$", "`markview.nvim-preview.ignore_buftypes`" ],
+                [ "linewise_hybrid_mode$", "`markview.nvim-preview.linewise_hybrid_mode`" ],
+                [ "preview%-options$", "`markview.nvim-preview`" ]
+            ],
             "tags": {
                 "^enable$": [ "markview.nvim-preview.enable" ],
                 "enable_hybrid_mode": [ "markview.nvim-preview.enable_hybrid_mode" ],
@@ -63,7 +77,7 @@
 ---@field ignore_buftypes? string[] Buftypes that should be ignored(e.g. nofile).
 ---@field raw_previews? markview.config.preview.raw Options that will show up as raw in hybrid mode.
 ---
----@field condition? fun(buffer: integer): boolean Condition to check if a buffer should be attached or not.
+---@field condition? fun(buffer: integer): boolean? Condition to check if a buffer should be attached or not. Overrides `preview.filetypes` & `preview.ignore_buftypes`. If `nil` is returned, `preview.filetypes` & `preview.ignore_buftypes` are checked.
 ---
 ---@field modes? string[] Vim-modes where previews will be shown.
 ---@field hybrid_modes? string[] Vim-modes where `hybrid mode` is enabled. Options that should/shouldn't be previewed in `hybrid_modes`.
@@ -102,8 +116,8 @@ map_gx = true
 Remaps `gx` to,
 
 - Allow going to headings(fragment links) with Github-style section links(e.g. [🧩 Preview options](#-preview-options))
-    + Allow going to headings in other files when [experimental.prefer_nvim](./Experimental.md#prefer_nvim) is set to `true`.
-- Allow opening **text files** within Neovim when [experimental.prefer_nvim](./Experimental.md#prefer_nvim) is set to `true` using [experimental.file_open_command](./Experimental.md#file_open_command).
+    + Allow going to headings in other files when [experimental.prefer_nvim](https://github.com/OXY2DEV/markview.nvim/wiki/Experimental#prefer_nvim) is set to `true`.
+- Allow opening **text files** within Neovim when [experimental.prefer_nvim](https://github.com/OXY2DEV/markview.nvim/wiki/Experimental#prefer_nvim) is set to `true` using [experimental.file_open_command](https://github.com/OXY2DEV/markview.nvim/wiki/Experimental#file_open_command).
 - Trigger `vim.ui.open()` for other file types(default behavior of `gx`).
 - Allow opening links such as Hyperlinks, images, Embed files etc. by being on the Node(instead of needing to be on the URL).
 
@@ -210,10 +224,32 @@ raw_previews = {
 
 A function that returns a **boolean** indicating if a buffer should be attached to.
 
+>[!IMPORTANT]
+> This will disable [filetypes](#filetypes) & [ignore_buftypes](#ignore_buftypes).
+
 >[!NOTE]
-> This is run after [filetypes](#filetypes) & [ignore_buftypes](#ignore_buftypes) is checked.
+> The function may return `nil`. In which case, [filetypes](#filetypes) & [ignore_buftypes](#ignore_buftypes) will be checked.
 
 Useful if you need sophisticated logic for buffer attaching.
+
+For example, this is the default value. It attaches to any buffer that has `tree-sitter` parser available when [experimental.fancy_comments](https://github.com/OXY2DEV/markview.nvim/wiki/Experimental#fancy_comments) is set to `true`.
+
+```lua from: ../lua/markview/spec.lua, field: spec.default.preview.condition
+condition = function (buffer)
+    local is_enabled = spec.get({ "experimental", "fancy_comments" }, {
+        fallback = false,
+    });
+
+    if not is_enabled then
+        return false;
+    end
+
+    local success, parser = pcall(vim.treesitter.get_parser, buffer);
+    if success and parser ~= nil then
+        return true;
+    end
+end,
+```
 
 ## modes
 
