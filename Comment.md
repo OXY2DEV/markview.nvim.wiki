@@ -545,7 +545,7 @@ issues = {
 ```
 </details>
 
-Each issue type has [inline options](), unless explicitly mentioned otherwise.
+Each issue type has [inline options](#-inline-syntax), unless explicitly mentioned otherwise.
 
 ## mentions
 
@@ -580,7 +580,7 @@ mentions = {
 ```
 </details>
 
-Each mention type has [inline options](), unless explicitly mentioned otherwise.
+Each mention type has [inline options](#-inline-syntax), unless explicitly mentioned otherwise.
 
 ## taglinks
 
@@ -615,7 +615,7 @@ taglinks = {
 ```
 </details>
 
-Each taglink type has [inline options](), unless explicitly mentioned otherwise.
+Each taglink type has [inline options](#-inline-syntax), unless explicitly mentioned otherwise.
 
 ## tasks
 
@@ -802,7 +802,7 @@ tasks = {
 ```
 </details>
 
-Each task type has [inline options](), unless explicitly mentioned otherwise.
+Each task type has [inline options](#-inline-syntax), unless explicitly mentioned otherwise.
 
 ## task_scopes
 
@@ -837,7 +837,7 @@ task_scopes = {
 ```
 </details>
 
-Each task scope type has [inline options](), unless explicitly mentioned otherwise.
+Each task scope type has [inline options](#-inline-syntax), unless explicitly mentioned otherwise.
 
 ## urls
 
@@ -1171,7 +1171,7 @@ urls = {
 ```
 </details>
 
-Each URL type has [inline options](), unless explicitly mentioned otherwise.
+Each URL type has [inline options](#-inline-syntax), unless explicitly mentioned otherwise.
 
 ------
 
