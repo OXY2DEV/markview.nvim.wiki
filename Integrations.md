@@ -21,7 +21,8 @@
                 "nowrap$": [ "markview.nvim-integrations.nowrap" ],
                 "colorschemes$": [ "markview.nvim-integrations.transparent_colorschemes" ],
                 "blending$": [ "markview.nvim-integrations.color_blending" ],
-                "nvim-cmp": [ "markview.nvim-integrations.nvim-cmp" ]
+                "nvim-cmp": [ "markview.nvim-integrations.nvim-cmp" ],
+                "Fancy comments": [ "markview.nvim-integrations.nvim-fancy_comments" ]
             },
             "link_url_modifiers": [
                 [ "#prefer_nvim$", "`markview.nvim-experimental.prefer_nvim`" ],
@@ -128,4 +129,15 @@ vim.g.markview_cmp_loaded = true;
 You can use `markview.nvim` to *prettify* the LSP hover window.
 
 You can see an example [here](https://gist.github.com/OXY2DEV/645c90df32095a8a397735d0be646452).
+
+## 📦 Fancy comments
+
+Conventional commit style commits can be rendered by `markview.nvim`.
+
+<!-- Demo -->
+
+For this you would need a `comment` parser. You can use either,
+
+- [stsewd/tree-sitter-comment](https://github.com/stsewd/tree-sitter-comment), which supports some simple syntax.
+- [OXY2DEV/tree-sitter-comment](https://github.com/OXY2DEV/tree-sitter-comment), which also supports a subset of `markdown` & `vimdoc`. See [installation]().
 
