@@ -143,5 +143,5 @@ Conventional commit style commits can be rendered by `markview.nvim`.
 For this you would need a `comment` parser. You can use either,
 
 - [stsewd/tree-sitter-comment](https://github.com/stsewd/tree-sitter-comment), which supports some simple syntax.
-- [OXY2DEV/tree-sitter-comment](https://github.com/OXY2DEV/tree-sitter-comment), which also supports a subset of `markdown` & `vimdoc`. See [installation]().
+- [OXY2DEV/tree-sitter-comment](https://github.com/OXY2DEV/tree-sitter-comment), which also supports a subset of `markdown` & `vimdoc`. See [installation](https://github.com/OXY2DEV/markview.nvim/wiki/images/comment/markview.nvim-comment.injection.png).
 
