@@ -28,7 +28,8 @@
                 [ "#prefer_nvim$", "`markview.nvim-experimental.prefer_nvim`" ],
                 [ "#block_quotes$", "`markview.nvim-markdown.block_quotes`" ],
                 [ "#headings$", "`markview.nvim-markdown.headings`" ],
-                [ "#list_items$", "`markview.nvim-markdown.list_items`" ]
+                [ "#list_items$", "`markview.nvim-markdown.list_items`" ],
+                [ "#map_gx$", "`markview.nvim-preview.map_gx`" ]
             ]
         }
     }
@@ -131,6 +132,9 @@ You can use `markview.nvim` to *prettify* the LSP hover window.
 You can see an example [here](https://gist.github.com/OXY2DEV/645c90df32095a8a397735d0be646452).
 
 ## 📦 Fancy comments
+
+>[!ATTENTION]
+> This will remap `gx` by default! Set [preview.map_gx](https://github.com/OXY2DEV/markview.nvim/wiki/Preview#map_gx) to `false` to overwrite this behavior.
 
 Conventional commit style commits can be rendered by `markview.nvim`.
 
