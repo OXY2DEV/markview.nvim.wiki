@@ -24,6 +24,7 @@ flowchart LR
   H --> HI
   
   C --> PR
+  C --> CO
   C --> EX
   C --> HL
   C --> L
@@ -49,6 +50,7 @@ flowchart LR
   subgraph "Configratuon options"
     PR[Preview]
     EX[Experimental]
+    CO[Fancy comment]
     HL[HTML]
     L[LaTeX]
     MD[Markdown]
@@ -60,13 +62,14 @@ flowchart LR
 
 - [📞 Autocmds](https://github.com/OXY2DEV/markview.nvim/wiki/Autocmds)
 - [🔩Configuration](https://github.com/OXY2DEV/markview.nvim/wiki/Configuration)
+    - [💻 Renderers](https://github.com/OXY2DEV/markview.nvim/wiki/Renderers)
+    - [🧩 Comment](https://github.com/OXY2DEV/markview.nvim/wiki/Comment)
     - [🧩 Experimental](https://github.com/OXY2DEV/markview.nvim/wiki/Experimental)
     - [🧩 HTML](https://github.com/OXY2DEV/markview.nvim/wiki/HTML)
     - [🧩 LaTeX](https://github.com/OXY2DEV/markview.nvim/wiki/LaTeX)
-    - [🧩 Markdown](https://github.com/OXY2DEV/markview.nvim/wiki/Markdown)
     - [🧩 Markdown inline](https://github.com/OXY2DEV/markview.nvim/wiki/Markdown-inline)
+    - [🧩 Markdown](https://github.com/OXY2DEV/markview.nvim/wiki/Markdown)
     - [🧩 Preview](https://github.com/OXY2DEV/markview.nvim/wiki/Preview)
-    - [💻 Renderers](https://github.com/OXY2DEV/markview.nvim/wiki/Renderers)
     - [🧩 Typst](https://github.com/OXY2DEV/markview.nvim/wiki/Typst)
     - [🧩 YAML](https://github.com/OXY2DEV/markview.nvim/wiki/YAML)
 - [💻 Development](https://github.com/OXY2DEV/markview.nvim/wiki/Development)

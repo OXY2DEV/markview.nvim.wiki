@@ -133,12 +133,12 @@ You can see an example [here](https://gist.github.com/OXY2DEV/645c90df32095a8a39
 
 ## 📦 Fancy comments
 
->[!ATTENTION]
+>[!IMPORTANT]
 > This will remap `gx` by default! Set [preview.map_gx](https://github.com/OXY2DEV/markview.nvim/wiki/Preview#map_gx) to `false` to overwrite this behavior.
 
 Conventional commit style commits can be rendered by `markview.nvim`.
 
-![Demo](./images/comments/markview.nvim-comment.png)
+![Demo](./images/comment/markview.nvim-comment.png)
 
 For this you would need a `comment` parser. You can use either,
 
