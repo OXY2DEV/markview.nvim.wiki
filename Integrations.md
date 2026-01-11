@@ -138,7 +138,7 @@ You can see an example [here](https://gist.github.com/OXY2DEV/645c90df32095a8a39
 
 Conventional commit style commits can be rendered by `markview.nvim`.
 
-![Demo](./images/comments/markview.nvim-comments.png)
+![Demo](./images/comments/markview.nvim-comment.png)
 
 For this you would need a `comment` parser. You can use either,
 

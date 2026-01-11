@@ -33,6 +33,8 @@
 # 🧩 Comment
 <!--markdoc_ignore_end-->
 
+![demo](./images/comment/markview.nvim-comment.injection.png)
+
 ```lua $src: ../lua/markview/config/comment.lua,, $file: ../lua/markview/types/renderers/comment.lua, from: $file class: markview.config.comment
 --[[ Configuration for `comments`. ]]
 ---@class markview.config.comment
