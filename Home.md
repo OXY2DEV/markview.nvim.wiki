@@ -23,13 +23,15 @@ flowchart LR
   H --> AUC
   H --> HI
   
-  C --> PR
+  C --> AD
+  C --> ADI
   C --> CO
   C --> EX
   C --> HL
   C --> L
   C --> MD
   C --> MDI
+  C --> PR
   C --> T
   C --> Y
 
@@ -48,6 +50,8 @@ flowchart LR
   end
   
   subgraph "Configratuon options"
+    AD[Asciidoc]
+    ADI[Asciidoc inline]
     PR[Preview]
     EX[Experimental]
     CO[Fancy comment]
@@ -63,6 +67,8 @@ flowchart LR
 - [📞 Autocmds](https://github.com/OXY2DEV/markview.nvim/wiki/Autocmds)
 - [🔩Configuration](https://github.com/OXY2DEV/markview.nvim/wiki/Configuration)
     - [💻 Renderers](https://github.com/OXY2DEV/markview.nvim/wiki/Renderers)
+    - [🧩 Asciidoc](https://github.com/OXY2DEV/markview.nvim/wiki/Asciidoc)
+    - [🧩 Asciidoc inline](https://github.com/OXY2DEV/markview.nvim/wiki/Asciidoc-inline)
     - [🧩 Comment](https://github.com/OXY2DEV/markview.nvim/wiki/Comment)
     - [🧩 Experimental](https://github.com/OXY2DEV/markview.nvim/wiki/Experimental)
     - [🧩 HTML](https://github.com/OXY2DEV/markview.nvim/wiki/HTML)
