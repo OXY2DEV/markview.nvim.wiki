@@ -22,7 +22,8 @@
                 "colorschemes$": [ "markview.nvim-integrations.transparent_colorschemes" ],
                 "blending$": [ "markview.nvim-integrations.color_blending" ],
                 "nvim-cmp": [ "markview.nvim-integrations.nvim-cmp" ],
-                "Fancy comments": [ "markview.nvim-integrations.nvim-fancy_comments" ]
+                "Fancy comments": [ "markview.nvim-integrations.nvim-fancy_comments" ],
+                "Asciidoc": [ "markview.nvim-integrations.nvim-asciidoc" ]
             },
             "link_url_modifiers": [
                 [ "#prefer_nvim$", "`markview.nvim-experimental.prefer_nvim`" ],
@@ -146,9 +147,6 @@ For this you would need a `comment` parser. You can use either,
 - [OXY2DEV/tree-sitter-comment](https://github.com/OXY2DEV/tree-sitter-comment), which also supports a subset of `markdown` & `vimdoc`. See [installation](https://github.com/OXY2DEV/markview.nvim/wiki/images/comment/markview.nvim-comment.injection.png).
 
 ## 📦 Asciidoc
-
->[!IMPORTANT]
-> Only for the `asciidoc` branch at the moment.
 
 `markview.nvim` provides support for `asciidoc` via a third party tree-sitter parser.
 
