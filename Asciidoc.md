@@ -18,6 +18,7 @@
                 "enable": [ "markview.nvim-asciidoc.enable" ],
                 "admonitions": [ "markview.nvim-asciidoc.admonitions" ],
                 "block_quotes": [ "markview.nvim-asciidoc.block_quotes" ],
+                "code_blocks": [ "markview.nvim-asciidoc.code_blocks" ],
                 "delimited_blocks": [ "markview.nvim-asciidoc.delimited_blocks" ],
                 "checkboxes": [ "markview.nvim-asciidoc.checkboxes" ],
                 "document_attributes": [ "markview.nvim-asciidoc.document_attributes" ],
@@ -45,8 +46,9 @@
 ---
 ---@field admonitions markview.config.asciidoc.admonitions
 ---@field block_quotes markview.config.asciidoc.block_quotes
----@field delimited_blocks markview.config.asciidoc.delimited_blocks
 ---@field checkboxes markview.config.asciidoc.checkboxes
+---@field code_blocks markview.config.asciidoc.code_blocks
+---@field delimited_blocks markview.config.asciidoc.delimited_blocks
 ---@field document_attributes markview.config.asciidoc.document_attributes
 ---@field document_titles markview.config.asciidoc.document_titles
 ---@field horizontal_rules markview.config.asciidoc.hrs
@@ -170,7 +172,7 @@ Each admonition type has the following options.
 
 Changes how admonitions are shown.
 
-```lua $src: ../lua/markview/config/asciidoc.lua, from: $src field: block_quotes
+```lua from: $src field: block_quotes
 block_quotes = {
     enable = true,
 
@@ -190,6 +192,151 @@ Each block quote type has the following options.
 ---@field border? string Text for the border.
 ---@field from? string A `format string` to modify how the quote source looks like.
 ---@field hl? string Highlight group for the block quote.
+```
+
+## code_blocks
+
+```lua from: $config, alias: markview.config.asciidoc.code_blocks
+--- Configuration for code blocks.
+---@alias markview.config.asciidoc.code_blocks
+---| markview.config.asciidoc.code_blocks.simple
+---| markview.config.asciidoc.code_blocks.block
+```
+
+Enable rendering of `fenced code blocks`.
+
+<details>
+    <summary>See default configuration</summary>
+
+```lua from: $src, field: code_blocks
+code_blocks = {
+    enable = true,
+
+    border_hl = "MarkviewCode",
+    info_hl = "MarkviewCodeInfo",
+
+    label_direction = "right",
+    label_hl = nil,
+
+    min_width = 60,
+    pad_amount = 2,
+    pad_char = " ",
+
+    default = {
+        block_hl = "MarkviewCode",
+        pad_hl = "MarkviewCode"
+    },
+
+    ["diff"] = {
+        block_hl = function (_, line)
+            if line:match("^%+") then
+                return "MarkviewPalette4";
+            elseif line:match("^%-") then
+                return "MarkviewPalette1";
+            else
+                return "MarkviewCode";
+            end
+        end,
+        pad_hl = "MarkviewCode"
+    },
+
+    style = "block",
+    sign = true,
+},
+```
+</details>
+
+Each style is explained below.
+
+### code_blocks: block
+
+```lua from: $config class: markview.config.asciidoc.code_blocks.block
+---@class markview.config.asciidoc.code_blocks.block
+---
+---@field enable boolean Enable rendering of code blocks.
+---
+---@field border_hl? string Highlight group for borders.
+---@field info_hl? string Highlight group for the info string.
+---
+---@field label_direction? "left" | "right" Position of the language & icon.
+---@field label_hl? string Highlight group for the label.
+---
+---@field min_width? integer Minimum width of the code block.
+---@field pad_amount? integer Number of `pad_char`s to add on the left & right side of the code block.
+---@field pad_char? string Character used as padding.
+---
+---@field sign? boolean Enables signs for the code block?
+---@field sign_hl? string Highlight group for the sign.
+---
+---@field style "block" Creates a block around the code block. Disabled when `wrap` is enabled.
+---
+---@field default markview.config.asciidoc.code_blocks.opts
+---@field [string] markview.config.asciidoc.code_blocks.opts
+```
+
+Creates a block around the code block.
+
+>[!IMPORTANT]
+> This is disabled if `wrap` is enabled. Or if you used `tab` inside the code block.
+
+### code_blocks: simple
+
+```lua from: $config class: markview.config.asciidoc.code_blocks.simple
+---@class markview.config.asciidoc.code_blocks.simple
+---
+---@field enable boolean Enable rendering of code blocks.
+---
+---@field border_hl? string Highlight group for borders.
+---@field info_hl? string Highlight group for the info string.
+---
+---@field label_direction? "left" | "right" Position of the language & icon.
+---@field label_hl? string Highlight group for the label.
+---
+---@field sign? boolean Enables signs for the code block?
+---@field sign_hl? string Highlight group for the sign.
+---
+---@field style "simple" Only highlights the line. Enabled when `wrap` is enabled.
+---
+---@field default markview.config.comment.code_blocks.opts
+---@field [string] markview.config.asciidoc.code_blocks.opts
+```
+
+Highlights the lines of the code block.
+
+>[!IMPORTANT]
+> This is enabled if `wrap` is enabled.
+
+------
+
+You can also add line specific styles for different languages. Such as this one for diff files.
+
+```lua
+    ["diff"] = {
+        block_hl = function (_, line)
+            if line:match("^%+") then
+                return "MarkviewPalette4";
+            elseif line:match("^%-") then
+                return "MarkviewPalette1";
+            else
+                return "MarkviewCode";
+            end
+        end,
+        pad_hl = "MarkviewCode"
+    },
+```
+
+Each language has the following options.
+
+```lua from: $config class: markview.config.asciidoc.code_blocks.opts
+--[[ Configuration for highlighting `lines` inside a code block. ]]
+---@class markview.config.asciidoc.code_blocks.opts
+---
+---@field block_hl
+---| string Highlight group for the background of the line.
+---| fun(buffer: integer, line: string): string? Takes `line` & the `buffer` containing it and returns a highlight group for the line.
+---@field pad_hl
+---| string Highlight group for the padding of the line.
+---| fun(buffer: integer, line: string): string? Takes `line` & the `buffer` containing it and returns a highlight group for the padding..
 ```
 
 ## delimited_blocks
