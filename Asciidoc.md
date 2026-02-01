@@ -8,7 +8,7 @@
                 "tag": "markview.nvim-asciidoc"
             }
         },
-        "asciidoc": {
+        "markdown": {
             "heading_ratio": [ 26, 54 ],
             "list_items": {
                 "marker_minus": "◆",
@@ -17,6 +17,7 @@
             "tags": {
                 "enable": [ "markview.nvim-asciidoc.enable" ],
                 "admonitions": [ "markview.nvim-asciidoc.admonitions" ],
+                "delimited_blocks": [ "markview.nvim-asciidoc.delimited_blocks" ],
                 "checkboxes": [ "markview.nvim-asciidoc.checkboxes" ],
                 "document_attributes": [ "markview.nvim-asciidoc.document_attributes" ],
                 "document_titles": [ "markview.nvim-asciidoc.document_titles" ],
@@ -24,7 +25,11 @@
                 "list_items": [ "markview.nvim-asciidoc.list_items" ],
                 "section_titles": [ "markview.nvim-asciidoc.section_titles" ],
                 "tocs": [ "markview.nvim-asciidoc.tocs" ]
-            }
+            },
+            "link_url_modifiers": [
+                [ "^#admonitions", "|markview.nvim-asciidoc.admonitions|" ],
+                [ "#raw_previews$", "|markview.nvim-preview.raw_previews|" ]
+            ]
         }
     }
 -->
@@ -38,6 +43,7 @@
 ---@field enable boolean Enable rendering of Asciidoc files?
 ---
 ---@field admonitions markview.config.asciidoc.admonitions
+---@field delimited_blocks markview.config.asciidoc.delimited_blocks
 ---@field checkboxes markview.config.asciidoc.checkboxes
 ---@field document_attributes markview.config.asciidoc.document_attributes
 ---@field document_titles markview.config.asciidoc.document_titles
@@ -147,6 +153,29 @@ Each admonition type has the following options.
 ---
 ---@field corner_right? string Right corner(added after `padding_right`).
 ---@field corner_right_hl? string Highlight group for the right corner.
+```
+
+## delimited_blocks
+
+```lua from: $config class: markview.config.asciidoc.delimited_blocks
+--- Configuration for admonition blocks.
+---@class markview.config.asciidoc.delimited_blocks
+---
+---@field enable boolean Enable rendering of delimited blocks.
+---@field hl? string Highlight group for the lines of the delimited blocks.
+```
+
+Changes how admonitions are shown.
+
+>[!NOTE]
+> `Admonition block`s are configured via [asciidoc.admonitions](#admonitions) as they are a variation of delimited blocks. Same with [preview.raw_previews](https://github.com/OXY2DEV/markview.nvim/wiki/Preview#raw_previews) where disabling `admonitions` won't disable rendering of the block(only the admonition label will disappear).
+
+```lua $src: ../lua/markview/config/asciidoc.lua, from: $src field: delimited_blocks
+delimited_blocks = {
+    enable = true,
+
+    hl = "MarkviewCode"
+},
 ```
 
 ## document_attributes
