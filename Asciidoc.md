@@ -17,6 +17,7 @@
             "tags": {
                 "enable": [ "markview.nvim-asciidoc.enable" ],
                 "admonitions": [ "markview.nvim-asciidoc.admonitions" ],
+                "block_quotes": [ "markview.nvim-asciidoc.block_quotes" ],
                 "delimited_blocks": [ "markview.nvim-asciidoc.delimited_blocks" ],
                 "checkboxes": [ "markview.nvim-asciidoc.checkboxes" ],
                 "document_attributes": [ "markview.nvim-asciidoc.document_attributes" ],
@@ -43,6 +44,7 @@
 ---@field enable boolean Enable rendering of Asciidoc files?
 ---
 ---@field admonitions markview.config.asciidoc.admonitions
+---@field block_quotes markview.config.asciidoc.block_quotes
 ---@field delimited_blocks markview.config.asciidoc.delimited_blocks
 ---@field checkboxes markview.config.asciidoc.checkboxes
 ---@field document_attributes markview.config.asciidoc.document_attributes
@@ -132,7 +134,6 @@ Each admonition type has the following options.
 > The key names are **case-insensitive**. So, `foo` & `FOO` refer to the same type.
 > However, modifying `FOO` instead of `foo` can lead to undefined behavior. Use lower case for type names!
 
-
 ```lua from: $config class: markview.config.asciidoc.admonitions.opts
 ---@class markview.config.asciidoc.admonitions.opts
 ---
@@ -153,6 +154,42 @@ Each admonition type has the following options.
 ---
 ---@field corner_right? string Right corner(added after `padding_right`).
 ---@field corner_right_hl? string Highlight group for the right corner.
+```
+
+## block_quotes
+
+```lua from: $config class: markview.config.asciidoc.block_quotes
+--- Configuration for block quotes.
+---@class markview.config.asciidoc.block_quotes
+---
+---@field enable boolean Enable rendering of block quotes.
+---
+---@field default markview.config.asciidoc.block_quotes.opts Default configuration.
+---@field [string] markview.config.asciidoc.block_quotes.opts Configuration for `[quote,<string>]` block quote.
+```
+
+Changes how admonitions are shown.
+
+```lua $src: ../lua/markview/config/asciidoc.lua, from: $src field: block_quotes
+block_quotes = {
+    enable = true,
+
+    default = {
+        border = "▋",
+        hl = "MarkviewBlockQuoteDefault"
+    },
+},
+```
+
+Each block quote type has the following options.
+
+```lua from: $config class: markview.config.asciidoc.block_quotes.opts
+--- Static configuration options for various types of block quotes.
+---@class markview.config.asciidoc.block_quotes.opts
+---
+---@field border? string Text for the border.
+---@field from? string A `format string` to modify how the quote source looks like.
+---@field hl? string Highlight group for the block quote.
 ```
 
 ## delimited_blocks
