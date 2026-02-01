@@ -18,7 +18,7 @@
                 "enable": [ "markview.nvim-asciidoc.enable" ],
                 "admonitions": [ "markview.nvim-asciidoc.admonitions" ],
                 "block_quotes": [ "markview.nvim-asciidoc.block_quotes" ],
-                "code_blocks": [ "markview.nvim-asciidoc.code_blocks" ],
+                "code_blocks$": [ "markview.nvim-asciidoc.code_blocks" ],
                 "delimited_blocks": [ "markview.nvim-asciidoc.delimited_blocks" ],
                 "checkboxes": [ "markview.nvim-asciidoc.checkboxes" ],
                 "document_attributes": [ "markview.nvim-asciidoc.document_attributes" ],

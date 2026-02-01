@@ -17,7 +17,7 @@
             "tags": {
                 "enable": [ "markview.nvim-comment.enable" ],
                 "autolinks": ["markview.nvim-comment.autolinks" ],
-                "code_blocks": ["markview.nvim-comment.code_blocks" ],
+                "code_blocks$": ["markview.nvim-comment.code_blocks" ],
                 "inline_codes": ["markview.nvim-comment.inline_codes" ],
                 "issues": ["markview.nvim-comment.issues" ],
                 "mentions": ["markview.nvim-comment.mentions" ],
