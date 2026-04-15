@@ -178,3 +178,21 @@ local presets = require("markview.presets");
 require("markview").setup(presets.no_nerd_fonts);
 ```
 
+## 🌆 Obsidian-like colored block quote backgrounds
+
+### 🌟 Showcase:
+
+![block_quote backgrounds](./images/preview/markview.nvim-block_quotes_obsidian.png)
+
+### 📚 Usage:
+
+```lua
+local presets = require("markview.presets").block_quotes;
+
+require("markview").setup({
+    markdown = {
+        block_quotes = presets.obsidian
+    }
+});
+```
+
