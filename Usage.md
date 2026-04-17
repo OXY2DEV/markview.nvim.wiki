@@ -284,3 +284,31 @@ require("markview").setup({
 });
 ```
 
+## 💊 Pill shaped tags
+
+> This has been taken from [#491](https://github.com/OXY2DEV/markview.nvim/issues/491)
+
+>[!NOTE]
+> This is not the default as the default highlight group for tags can't be used for the corners.
+
+![demo](./images/markdown/markview.nvim-markdown_inline.tags.png)
+
+Example `config`,
+
+```lua
+require("markview").setup({
+    markdown_inline ={
+        tags = {
+            default = {
+                hl = "MarkviewCodeInfo",
+                padding_left = "",
+                padding_left_hl = "MarkviewCodeFg",
+                padding_right = "",
+                padding_right_hl = "MarkviewCodeFg"
+            },
+            enable = true
+        }
+    }
+});
+```
+

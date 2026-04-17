@@ -29,7 +29,8 @@
                 "images": [ "markview.nvim-markdown_inline.images" ],
                 "inline_codes": [ "markview.nvim-markdown_inline.inline_codes" ],
                 "internal_links": [ "markview.nvim-markdown_inline.internal_links" ],
-                "uri_autolinks": [ "markview.nvim-markdown_inline.uri_autolinks" ]
+                "uri_autolinks": [ "markview.nvim-markdown_inline.uri_autolinks" ],
+                "tags": [ "markview.nvim-markdown_inline.tags" ]
             }
         }
     }
@@ -38,7 +39,7 @@
 # 🧩 Markdown inline
 <!--markdoc_ignore_end-->
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline
 --- Configuration for inline markdown.
 ---@class markview.config.markdown_inline
 ---
@@ -58,6 +59,7 @@
 ---@field inline_codes markview.config.markdown_inline.inline_codes Inline code/code span configuration.
 ---@field internal_links markview.config.markdown_inline.internal_links Internal link configuration.
 ---@field uri_autolinks markview.config.markdown_inline.uri_autolinks URI autolink configuration.
+---@field tags markview.config.markdown_inline.tags Obsidian-style tags configuration.
 ```
 
 ## enable
@@ -362,7 +364,7 @@ Each footnote type has the following options.
 
 ## highlights
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.highlights
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.highlights
 --- Configuration for Obsidian-style highlighted texts.
 ---@class markview.config.markdown_inline.highlights
 ---
@@ -396,7 +398,7 @@ Each highlights type has the following options.
 
 ## hyperlinks
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.hyperlinks
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.hyperlinks
 --- Configuration for hyperlinks.
 ---@class markview.config.markdown_inline.hyperlinks
 ---
@@ -597,7 +599,7 @@ Each hyperlinks type has the following options.
 
 ## images
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.images
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.images
 --- Configuration for image links.
 ---@class markview.config.markdown_inline.images
 ---
@@ -635,7 +637,7 @@ Each highlights type has the following options.
 
 ## internal_links
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.internal_links
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.internal_links
 --- Configuration for obsidian's internal links.
 ---@class markview.config.markdown_inline.internal_links
 ---
@@ -667,7 +669,7 @@ Each internal link type has the following options.
 
 ## uri_autolinks
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.uri_autolinks
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.uri_autolinks
 --- Configuration for URI autolinks.
 ---@class markview.config.markdown_inline.uri_autolinks
 ---
@@ -861,8 +863,40 @@ uri_autolinks = {
 
 Each uri autolinks type has the following options.
 
-```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.uri_autolinks.opts
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.uri_autolinks.opts
 --[[ Options for a specific URI autolink type. ]]
 ---@alias markview.config.markdown_inline.uri_autolinks.opts markview.config.__inline
+```
+
+## tags
+
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua class: markview.config.markdown_inline.tags
+--- Configuration for emails.
+---@class markview.config.markdown_inline.tags
+---
+---@field enable boolean Enable rendering of Obsidian-style tags.
+---
+---@field default markview.config.markdown_inline.tags.opts Default configuration for tags.
+---@field [string] markview.config.markdown_inline.tags.opts Configuration for emails whose name(text after `#`) matches `string`.
+```
+
+Changes how `#tags` are shown.
+
+```lua eval: require("markview.config.markdown_inline").tags
+require("markview.config.markdown_inline").tags = {
+    default = {
+        hl = "MarkviewPalette7",
+        padding_left = " ",
+        padding_right = " "
+    },
+    enable = true
+}
+```
+
+Each tag type has the following options.
+
+```lua from: ../lua/markview/types/renderers/markdown_inline.lua alias: markview.config.markdown_inline.tags.opts
+--[[ Options for a specific email type. ]]
+---@alias markview.config.markdown_inline.tags.opts markview.config.__inline
 ```
 
