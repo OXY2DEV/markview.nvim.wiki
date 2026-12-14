@@ -54,8 +54,8 @@
 
 Enables previewing markdown.
 
-```lua
-enable = true
+```lua from: ../lua/markview/config/markdown.lua field: enable
+enable = true,
 ```
 
 ## block_quotes
@@ -75,7 +75,7 @@ Changes how block quotes are shown.
 
 ![Demo](./images/markdown/markview.nvim-markdown.block_quotes.png)
 
-```lua
+```lua from: ../lua/markview/config/markdown.lua field: block_quotes
 block_quotes = {
     enable = true,
     wrap = true,
@@ -422,19 +422,19 @@ Highlights the lines of the code block.
 
 You can also add line specific styles for different languages. Such as this one for diff files.
 
-```lua
-    ["diff"] = {
-        block_hl = function (_, line)
-            if line:match("^%+") then
-                return "MarkviewPalette4";
-            elseif line:match("^%-") then
-                return "MarkviewPalette1";
-            else
-                return "MarkviewCode";
-            end
-        end,
-        pad_hl = "MarkviewCode"
-    },
+```lua from: ../lua/markview/config/markdown.lua field: code_blocks.diff
+["diff"] = {
+    block_hl = function (_, line)
+        if line:match("^%+") then
+            return "MarkviewPalette4";
+        elseif line:match("^%-") then
+            return "MarkviewPalette1";
+        else
+            return "MarkviewCode";
+        end
+    end,
+    pad_hl = "MarkviewCode"
+},
 ```
 
 Each language has the following options.
@@ -480,7 +480,7 @@ Each language has the following options.
 
 Changes how headings are shown.
 
-```lua
+```lua from: ../lua/markview/config/markdown.lua field: headings
 headings = {
     enable = true,
 
@@ -671,7 +671,7 @@ Like `simple` but allows adding custom borders below the heading text(instead of
 
 Changes how horizontal rules are shown.
 
-```lua
+```lua from: ../lua/markview/config/markdown.lua field: horizontal_rules
 horizontal_rules = {
     enable = true,
 
@@ -799,7 +799,7 @@ Repeats given text by an amount.
 
 Changes how list items are shown.
 
-```lua
+```lua from: ../lua/markview/config/markdown.lua field: list_items
 list_items = {
     enable = true,
     wrap = true,
@@ -899,7 +899,7 @@ list_items = {
 
 Changes how minus metadata sections are shown.
 
-```lua
+```lua from: ../lua/markview/config/markdown.lua field: metadata_minus
 metadata_minus = {
     enable = true,
 
@@ -930,7 +930,7 @@ metadata_minus = {
 
 Changes how plus metadata sections are shown.
 
-```lua
+```lua from: ../lua/markview/config/markdown.lua field: metadata_plus
 metadata_plus = {
     enable = true,
 
@@ -956,7 +956,7 @@ metadata_plus = {
 
 Changes how reference definitions are shown.
 
-```lua
+```lua from: ../lua/markview/config/markdown.lua field: reference_definitions
 reference_definitions = {
     enable = true,
 
@@ -1176,6 +1176,7 @@ Each link type has the following options.
 ---@field enable boolean
 ---@field strict boolean When `true`, leading & trailing whitespaces are not considered part of the cell.
 ---
+---@field use_wrap_renderer boolean | fun(): boolean Allows using the old wrap renderer(large tables were not rendered when `wrap` was enabled due to technical limitations). Should no longer be necessary after `0.13`.
 ---@field block_decorator boolean Whether to draw top & bottom border.
 ---@field use_virt_lines boolean Whether to use virtual lines for the borders.
 ---
@@ -1197,11 +1198,17 @@ Changes how tables are shown.
 | ![wrap](https://github.com/OXY2DEV/markview.nvim/blob/images/v27/markview.nvim-wrap.png) | ![nowrap](https://github.com/OXY2DEV/markview.nvim/blob/images/v27/markview.nvim-nowrap.png) |
 
 
-```lua
+```lua from: ../lua/markview/config/markdown.lua field: tables
 tables = {
     enable = true,
     strict = false,
 
+    use_wrap_renderer = function ()
+        return vim.version.lt(
+            vim.v.version(),
+            { 0, 13, 0 }
+        );
+    end,
     block_decorator = true,
     use_virt_lines = false,
 
